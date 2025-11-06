@@ -32,6 +32,7 @@ request.onupgradeneeded = (event) => {
 request.onsuccess = (event) => {
   db = event.target.result;
   console.log(`Database ${dbName} ready!`);
+  renderTasks();
 };
 
 request.onerror = (event) => {
@@ -55,6 +56,7 @@ async function addTask() {
 
     request.onsuccess = () => {
       input.value = ""; // Clear input after success
+      renderTasks(); // Re render the tasks
     };
 
     request.onerror = (event) => {
@@ -64,6 +66,41 @@ async function addTask() {
   } catch (e) {
     alert(`Transaction error: ${e}`);
   }
+}
+
+async function renderTasks() {
+
+  try {
+    const tx = db.transaction(storeName, read);
+    const store = tx.objectStore(storeName);
+    const req = store.getAll();
+
+    req.onsuccess = (event) => {
+      let data = event.target.result;
+      output.innerHTML = `
+        <tr>
+          <th>Task ID</th>
+          <th>Task Name</th>
+          <th>Action</th>
+        </tr>
+        ${data.map(item => (`
+          <tr>
+            <td>${item.id}</td>
+            <td>${item.task_name}</td>
+            <td></td>
+          </tr>
+        `)).join("")}
+      `;
+    }
+
+    req.onerror = (event) => {
+      alert(`Unable to fetch tasks: ${event.target.error}`);
+    }
+
+  } catch (e) {
+    alert(`Transaction error: ${e}`);
+  }
+
 }
 
 async function deleteAllTasks() {
