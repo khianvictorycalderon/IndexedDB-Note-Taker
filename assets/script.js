@@ -1,4 +1,4 @@
-// Universal variable
+// Universal variables
 const input = document.getElementById("note-input");
 const output = document.getElementById("table-output");
 
@@ -39,15 +39,15 @@ request.onerror = (event) => {
 // IndexedDB CRUD Operations
 async function addTask() {
 
+  if (input.value.trim() == "") {
+    alert("Please enter an input");
+    return Promise.reject("No input provided");
+  }
+
+  input.value = ""; // Clears input value
+  return Promise.resolve("Task added successfully!");
 }
 
 async function deleteAllTasks() {
-  
-}
 
-// UI
-function onLoad() {
-  
 }
-
-window.onload = onLoad;
