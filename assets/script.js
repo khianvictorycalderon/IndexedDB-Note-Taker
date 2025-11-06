@@ -87,7 +87,7 @@ async function renderTasks() {
           <tr>
             <td>${item.id}</td>
             <td>${item.task_name}</td>
-            <td></td>
+            <td>${actionButtons}</td>
           </tr>
         `)).join("")}
       `;
@@ -133,3 +133,13 @@ async function clearDatabase() {
 }
 
 //-----------------------------------------------------------------------------------------------
+
+// UI
+const actionButtons = `
+  <button
+    class="bg-blue-600 py-2 px-4 mx-2 rounded-lg cursor-pointer"
+  >Edit</button>
+  <button
+    class="bg-red-600 py-2 px-4 mx-2 rounded-lg cursor-pointer"
+  >Delete</button>
+`;
