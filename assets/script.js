@@ -2,6 +2,8 @@
 const input = document.getElementById("note-input");
 const output = document.getElementById("table-output");
 
+//-----------------------------------------------------------------------------------------------\
+
 // IndexedDB Helphers
 let db;
 const dbName = "MyIndexedDB";
@@ -36,6 +38,8 @@ request.onerror = (event) => {
   alert(`IndexedDB Error: ${event.target.errorCode}`);
 };
 
+//-----------------------------------------------------------------------------------------------
+
 // IndexedDB CRUD Operations
 async function addTask() {
 
@@ -65,3 +69,5 @@ async function addTask() {
 async function deleteAllTasks() {
 
 }
+
+//-----------------------------------------------------------------------------------------------
