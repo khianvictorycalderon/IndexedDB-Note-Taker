@@ -10,7 +10,7 @@ const request = indexedDB.open(dbName, 1);
 request.onupgradeneeded = (event) => {
   db = event.target.result;
   db.createObjectStore(storeName, { keyPath: "id" });
-}
+};
 
 // UI
 function onLoad() {
