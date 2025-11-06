@@ -12,6 +12,16 @@ request.onupgradeneeded = (event) => {
   db.createObjectStore(storeName, { keyPath: "id" });
 };
 
+// This function fires if database connection is successful
+request.onsuccess = (event) => {
+  db = event.target.result;
+  console.log(`Database ${dbName} ready!`);
+};
+
+request.onerror = (event) => {
+  alert(`IndexedDB Error: ${event.target.errorCode}`);
+};
+
 // UI
 function onLoad() {
   const input = document.getElementById("note-input");
