@@ -9,7 +9,7 @@ const request = indexedDB.open(dbName, 1);
 // This functions fires if database schema has been updated
 request.onupgradeneeded = (event) => {
   db = event.target.result;
-  db.createObjectStore(storeName, { keyPath: "id" })
+  db.createObjectStore(storeName, { keyPath: "id" });
 }
 
 // UI
