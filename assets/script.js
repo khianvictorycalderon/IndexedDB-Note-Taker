@@ -83,15 +83,19 @@ async function renderTasks() {
           <th>Task Name</th>
           <th>Action</th>
         </tr>
-        ${data.map(item => (`
-          <tr>
-            <td>${item.id}</td>
-            <td>${item.task_name}</td>
-            <td>${actionButtons(item.id)}</td>
-          </tr>
-        `)).join("")}
+        ${data
+          .map(
+            (item) => `
+            <tr id="row-${item.id}">
+              <td>${item.id}</td>
+              <td class="task-name">${item.task_name}</td>
+              <td class="actions">${actionButtons(item.id, item.task_name)}</td>
+            </tr>
+          `
+          )
+          .join("")}
       `;
-    }
+    };
 
     req.onerror = (event) => {
       alert(`Unable to fetch tasks: ${event.target.error}`);
@@ -158,15 +162,79 @@ async function deleteTask(taskId) {
 
 }
 
+async function editTask(id, currentName) {
+  const row = document.querySelector(`#row-${id}`);
+  const nameCell = row.querySelector(".task-name");
+  const actionCell = row.querySelector(".actions");
+
+  nameCell.innerHTML = `
+    <input id="edit-input-${id}" 
+      value="${currentName}" 
+      class="text-black p-1 w-full rounded-md outline-none"
+    />
+  `;
+
+  actionCell.innerHTML = `
+    <button
+      onclick="updateTask(${id})"
+      class="bg-green-600 py-2 px-4 mx-1 rounded-lg cursor-pointer"
+    >Save</button>
+    <button
+      onclick="renderTasks()"
+      class="bg-gray-600 py-2 px-4 mx-1 rounded-lg cursor-pointer"
+    >Cancel</button>
+  `;
+}
+
+async function updateTask(id) {
+  const newValue = document.getElementById(`edit-input-${id}`).value.trim();
+  if (!newValue) {
+    alert("Please enter a valid task name.");
+    return;
+  }
+
+  try {
+    const tx = db.transaction(storeName, write);
+    const store = tx.objectStore(storeName);
+
+    // Wrap IDB requests in Promises
+    const data = await new Promise((resolve, reject) => {
+      const req = store.get(id);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+
+    if (!data) {
+      alert("Task not found!");
+      return;
+    }
+
+    data.task_name = newValue;
+
+    await new Promise((resolve, reject) => {
+      const req = store.put(data);
+      req.onsuccess = () => resolve(true);
+      req.onerror = () => reject(req.error);
+    });
+
+    console.log(`✅ Task ${id} updated successfully.`);
+    await renderTasks(); // Refresh table
+
+  } catch (e) {
+    alert(`Transaction error: ${e}`);
+  }
+}
+
 //-----------------------------------------------------------------------------------------------
 
 // UI
-const actionButtons = (id) => (`
+const actionButtons = (id, name) => `
   <button
+    onclick="editTask(${id}, '${name.replace(/'/g, "\\'")}')"
     class="bg-blue-600 py-2 px-4 mx-2 rounded-lg cursor-pointer"
   >Edit</button>
   <button
     onclick="deleteTask(${id})"
     class="bg-red-600 py-2 px-4 mx-2 rounded-lg cursor-pointer"
   >Delete</button>
-`);
+`;
