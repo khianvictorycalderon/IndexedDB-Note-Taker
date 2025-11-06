@@ -103,7 +103,7 @@ async function renderTasks() {
 
 }
 
-async function deleteAllTasks() {
+async function clearDatabase() {
 
 }
 
