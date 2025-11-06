@@ -108,11 +108,12 @@ async function clearDatabase() {
   if(confirm("Are you sure you want to erase everything?")) {
 
     try {
+      if(db) db.close(); // Close connections first
       const req = indexedDB.deleteDatabase(dbName);
 
       req.onsuccess = () => {
         alert("Successfully cleared database!");
-        renderTasks();
+        location.reload(); // Simplest way of reflecting everything
       };
 
       req.onerror = (event) => {
