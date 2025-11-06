@@ -104,6 +104,30 @@ async function renderTasks() {
 }
 
 async function clearDatabase() {
+  
+  if(confirm("Are you sure you want to erase everything?")) {
+
+    try {
+      const req = indexedDB.deleteDatabase(dbName);
+
+      req.onsuccess = () => {
+        alert("Successfully cleared database!");
+        renderTasks();
+      };
+
+      req.onerror = (event) => {
+        alert(`Error clearing database: ${event.target.error}`);
+      }
+
+      req.onblocked = () => {
+        alert("Database deletion blocked. Close all other tabs using this site and try again.");
+      }
+
+    } catch (e) {
+      alert(`Transaction error: ${e}`);
+    }
+
+  }
 
 }
 
