@@ -113,7 +113,7 @@ async function clearDatabase() {
 
       req.onsuccess = () => {
         alert("Successfully cleared database!");
-        location.reload(); // Simplest way of reflecting everything
+        window.location.reload(); // Simplest way of reflecting everything
       };
 
       req.onerror = (event) => {
