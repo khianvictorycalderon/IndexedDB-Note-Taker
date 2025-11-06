@@ -1,7 +1,13 @@
+// Universal variable
+const input = document.getElementById("note-input");
+const output = document.getElementById("table-output");
+
 // IndexedDB Helphers
 let db;
 const dbName = "MyIndexedDB";
 const storeName = "Tasks";
+const write = "readwrite";
+const read = "readonly";
 
 // Tries to connect to database
 const request = indexedDB.open(dbName, 1);
@@ -30,10 +36,18 @@ request.onerror = (event) => {
   alert(`IndexedDB Error: ${event.target.errorCode}`);
 };
 
+// IndexedDB CRUD Operations
+async function addTask() {
+
+}
+
+async function deleteAllTasks() {
+  
+}
+
 // UI
 function onLoad() {
-  const input = document.getElementById("note-input");
-  const output = document.getElementById("table-output");
+  
 }
 
 window.onload = onLoad;
