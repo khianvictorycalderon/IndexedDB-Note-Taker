@@ -9,7 +9,15 @@ const request = indexedDB.open(dbName, 1);
 // This functions fires if database schema has been updated
 request.onupgradeneeded = (event) => {
   db = event.target.result;
-  db.createObjectStore(storeName, { keyPath: "id" });
+  
+  // We want to check if store name already exists
+  if(!db.objectStoreNames.contains(storeName)) {
+    db.createObjectStore(storeName, { 
+      keyPath: "id",
+      autoIncrement: true
+    });
+  }
+
 };
 
 // This function fires if database connection is successful
