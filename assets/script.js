@@ -41,11 +41,25 @@ async function addTask() {
 
   if (input.value.trim() == "") {
     alert("Please enter an input");
-    return Promise.reject("No input provided");
+    return;
   }
 
-  input.value = ""; // Clears input value
-  return Promise.resolve("Task added successfully!");
+  try {
+    const tx = db.transaction(storeName, write);
+    const store = tx.objectStore(storeName);
+    const request = store.add({ task_name: input.value.trim() });
+
+    request.onsuccess = () => {
+      input.value = ""; // Clear input after success
+    };
+
+    request.onerror = (event) => {
+      alert(`Failed to add task: ${event.target.error}`);
+    }
+
+  } catch (e) {
+    alert(`Transaction error: ${e}`);
+  }
 }
 
 async function deleteAllTasks() {
