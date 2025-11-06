@@ -87,7 +87,7 @@ async function renderTasks() {
           <tr>
             <td>${item.id}</td>
             <td>${item.task_name}</td>
-            <td>${actionButtons}</td>
+            <td>${actionButtons(item.id)}</td>
           </tr>
         `)).join("")}
       `;
@@ -132,14 +132,41 @@ async function clearDatabase() {
 
 }
 
+async function deleteTask(taskId) {
+
+  try {
+    const tx = db.transaction(storeName, write);
+    const store = tx.objectStore(storeName);
+    const req = store.delete(taskId);
+
+    req.onsuccess = () => {
+      console.log("Successfully deleted a task!");
+      renderTasks();
+    };
+
+    req.onblocked = () => {
+      alert(`Unable to delete task, please close other tabs using this site.`);
+    }
+
+    req.onerror = (event) => {
+      alert(`Failed to delete task: ${event.target.error}`);
+    }
+
+  } catch (e) {
+    alert(`Transaction error: ${e}`);
+  }
+
+}
+
 //-----------------------------------------------------------------------------------------------
 
 // UI
-const actionButtons = `
+const actionButtons = (id) => (`
   <button
     class="bg-blue-600 py-2 px-4 mx-2 rounded-lg cursor-pointer"
   >Edit</button>
   <button
+    onclick="deleteTask(${id})"
     class="bg-red-600 py-2 px-4 mx-2 rounded-lg cursor-pointer"
   >Delete</button>
-`;
+`);
